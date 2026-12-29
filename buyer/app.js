@@ -41,14 +41,20 @@
   };
 
   async function loadCategoryBadges() {
-    const host = $("#categoryBadges");
-    const { data, error } = await sb.from("categories").select("name").order("name", { ascending: true });
-    if (error) { toast("DEBUG categories error: " + JSON.stringify(error), "bad"); return; }
-    if (!data || !data.length) { toast("DEBUG categories: kosong", "bad"); return; }
-    host.innerHTML = "";
-    data.forEach((c) => {
-      host.appendChild(el("span", { class: "category-badge" }, [el("span", { class: "dot-ic" }), c.name]));
-    });
+    const host = $("#categoryBadges") || document.body;
+    try {
+      const { data, error } = await sb.from("categories").select("name").order("name", { ascending: true });
+      if (error || !data || !data.length) {
+        host.innerHTML = "DEBUG " + JSON.stringify({ error, data }).slice(0, 1000);
+        return;
+      }
+      host.innerHTML = "";
+      data.forEach((c) => {
+        host.appendChild(el("span", { class: "category-badge" }, [el("span", { class: "dot-ic" }), c.name]));
+      });
+    } catch (e) {
+      host.innerHTML = "DEBUG EXCEPTION " + ((e && (e.stack || e.message)) || String(e));
+    }
   }
 
   function renderResult(row) {
