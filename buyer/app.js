@@ -43,7 +43,8 @@
   async function loadCategoryBadges() {
     const host = $("#categoryBadges");
     const { data, error } = await sb.from("categories").select("name").order("name", { ascending: true });
-    if (error || !data || !data.length) return;
+    if (error) { toast("DEBUG categories error: " + JSON.stringify(error), "bad"); return; }
+    if (!data || !data.length) { toast("DEBUG categories: kosong", "bad"); return; }
     host.innerHTML = "";
     data.forEach((c) => {
       host.appendChild(el("span", { class: "category-badge" }, [el("span", { class: "dot-ic" }), c.name]));
