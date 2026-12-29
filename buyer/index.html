@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ocean Store — Akses Layanan</title>
+<meta name="description" content="Masukkan token akses Ocean Store untuk membuka layanan ChatGPT, Disney+, Netflix dan lainnya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body>
+<div id="ornaments" aria-hidden="true"></div>
+<svg class="orn-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,64 C240,110 480,10 720,46 C960,82 1200,100 1440,56 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.55)"/>
+  <path d="M0,86 C240,120 480,50 720,74 C960,98 1200,110 1440,78 L1440,120 L0,120 Z" fill="rgba(255,255,255,0.75)"/>
+</svg>
+
+<div class="buyer-shell">
+  <div class="buyer-top" id="logoHost"></div>
+  <main class="buyer-main">
+    <div id="categoryBadges" class="category-badges"></div>
+
+    <div class="hero">
+      <h1>Masukkan Token Akses</h1>
+      <p>Tempel kode token yang diberikan admin untuk membuka akses layananmu.</p>
+    </div>
+
+    <div class="card token-form" id="tokenFormCard">
+      <div class="field">
+        <label for="tokenInput">Kode token</label>
+        <input type="text" id="tokenInput" placeholder="OCN-XXXXXXXXXXXX" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn block" id="btnVerify">Verify Token</button>
+    </div>
+
+    <div id="buyerResult"></div>
+  </main>
+  <footer>Made with <span class="heart">♡</span> by Ocean Store.</footer>
+</div>
+
+<div id="toastHost" aria-live="polite"></div>
+
+<script src="/shared/ui-helpers.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="/shared/config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
